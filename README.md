@@ -209,7 +209,6 @@ Poodll-Automation/
 │   ├── activity_tracker.py      # Moodle activity progress tracker
 │   ├── gemini_generator.py      # Google Gemini AI answer engine
 │   ├── hvp_solver.py            # H5P & Interactive Video solver
-│   ├── quiz_solver.py           # Standard quiz solver (Deprecated - Use Moodle-Quiz-Automation)
 │   ├── readaloud_solver.py      # Poodll Read-Aloud speech solver
 │   ├── solo_solver.py           # Poodll Solo speaking solver
 │   └── wordcards_solver.py      # Poodll WordCards flashcard drill solver

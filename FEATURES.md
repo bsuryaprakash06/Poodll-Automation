@@ -25,15 +25,14 @@ This document outlines the core architecture, technical implementations, edge ca
 * **Poodll Solo Speaking (`solo`):**
   - Reads monologue prompts and generates cohesive, contextually accurate spoken responses via Gemini AI.
   - Automatically records and uploads speech to meet target speaking duration and quality standards.
-* **Moodle Quizzes & Assessments (`quiz`):**
-  - Automates multiple-choice, true/false, fill-in-the-blanks, and numerical assessments.
-  - Employs resilient selector strategies to handle diverse themes and modal submission confirmation dialogs.
+* **Moodle Quizzes (`quiz` — Not Supported):**
+  - Standard Moodle quiz automation is not included in this repository. For quiz automation, refer to [Moodle-Quiz-Automation](https://github.com/bsuryaprakash06/Moodle-Quiz-Automation).
 
 ---
 
 ## 3. Intelligent Activity Selector & Dynamic Theme Engine
 * **Tkinter Interactive GUI Checkbox Dialog:**
-  - Grouped category containers (Read-Aloud, H5P / Video, WordCards, Solo Speaking, Quizzes, Other).
+  - Grouped category containers (Read-Aloud, H5P / Video, WordCards, Solo Speaking, Other).
   - Master `(all)` toggle and category-level selection controls.
   - Real-time text search and filter query engine.
   - "Select Pending Only" quick button to bypass already completed activities.

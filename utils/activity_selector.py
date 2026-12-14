@@ -41,12 +41,6 @@ GROUP_DEFINITIONS = [
         "match_types": ["solo"]
     },
     {
-        "id": "quiz",
-        "name": "Quiz & Assessments",
-        "description": "Online quizzes, multiple choice and practice tests",
-        "match_types": ["quiz"]
-    },
-    {
         "id": "generic",
         "name": "Other Activities",
         "description": "Standard Moodle course resources and modules",

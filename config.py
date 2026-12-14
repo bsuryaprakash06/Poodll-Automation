@@ -49,7 +49,7 @@ class Config:
     # -----------------------------
 
     # Default passing score threshold percentage (0 - 100).
-    PASSING_THRESHOLD = int(os.getenv("PASSING_THRESHOLD", os.getenv("QUIZ_MIN_SCORE", "70")))
+    PASSING_THRESHOLD = int(os.getenv("PASSING_THRESHOLD", "70"))
 
     # Minimum score/accuracy percentage required for Read-Aloud activities (0 - 100).
     READALOUD_MIN_SCORE = int(os.getenv("READALOUD_MIN_SCORE", "80"))
@@ -63,9 +63,6 @@ class Config:
     # Minimum score percentage for WordCards activities (0 - 100).
     WORDCARDS_MIN_SCORE = int(os.getenv("WORDCARDS_MIN_SCORE", str(PASSING_THRESHOLD)))
 
-    # Minimum score percentage for standard Moodle Quiz activities (0 - 100).
-    QUIZ_MIN_SCORE = int(os.getenv("QUIZ_MIN_SCORE", str(PASSING_THRESHOLD)))
-
     @classmethod
     def get_threshold(cls, act_type: str) -> float:
         """Returns the configured passing score threshold for a given activity type."""
@@ -78,8 +75,6 @@ class Config:
             return float(cls.HVP_MIN_SCORE)
         elif "wordcards" in t:
             return float(cls.WORDCARDS_MIN_SCORE)
-        elif "quiz" in t:
-            return float(cls.QUIZ_MIN_SCORE)
         return float(cls.PASSING_THRESHOLD)
 
     # -----------------------------

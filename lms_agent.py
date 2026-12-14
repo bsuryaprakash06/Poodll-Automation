@@ -16,7 +16,6 @@ from solvers.readaloud_solver import ReadAloudSolver
 from solvers.solo_solver import SoloSolver
 from solvers.wordcards_solver import WordcardsSolver
 from solvers.hvp_solver import HvpSolver
-from solvers.quiz_solver import QuizSolver
 from solvers.activity_tracker import ActivityTracker
 
 from browser.routing import ResourceRouter
@@ -106,7 +105,7 @@ def extract_course_activities(page, target_url: str) -> list[dict]:
                 if (sec) container = sec;
             }
 
-            const targetTypes = ['wordcards', 'solo', 'readaloud', 'hvp', 'h5pactivity', 'quiz'];
+            const targetTypes = ['wordcards', 'solo', 'readaloud', 'hvp', 'h5pactivity'];
             const selector = targetTypes.map(t => `a[href*="/mod/${t}/"]`).join(', ');
             const links = Array.from(container.querySelectorAll(selector));
 
@@ -223,12 +222,16 @@ def dispatch_solver(
     MoodleWaits.page_ready(page)
 
     url_lower = page.url.lower()
+    if "/mod/quiz/" in url_lower:
+        print("[Dispatcher] Standard Moodle quizzes (/mod/quiz/) are not supported in Poodll-Automation.")
+        print("[Dispatcher] For quiz automation, refer to: https://github.com/bsuryaprakash06/Moodle-Quiz-Automation")
+        return False
+
     act_type = (
         "readaloud" if "/mod/readaloud/" in url_lower else
         "solo" if "/mod/solo/" in url_lower else
         "wordcards" if "/mod/wordcards/" in url_lower else
         "hvp" if ("/mod/hvp/" in url_lower or "/mod/h5pactivity/" in url_lower) else
-        "quiz" if "/mod/quiz/" in url_lower else
         "generic"
     )
 
@@ -260,9 +263,6 @@ def dispatch_solver(
             success = solver.solve()
         elif "/mod/hvp/" in url_lower or "/mod/h5pactivity/" in url_lower:
             solver = HvpSolver(page=page, tracker=tracker, title=title)
-            success = solver.solve()
-        elif "/mod/quiz/" in url_lower:
-            solver = QuizSolver(page=page, tracker=tracker, title=title)
             success = solver.solve()
         else:
             print(f"[Dispatcher Warning] Unrecognized activity type for URL: {page.url}")
@@ -424,7 +424,11 @@ def run():
                 cached_activities = None if args.refresh_cache else activity_cache.get_activities(target_url)
 
                 if cached_activities:
-                    activities = cached_activities
+                    activities = [
+                        act for act in cached_activities
+                        if str(act.get("type", "")).lower() != "quiz"
+                        and "/mod/quiz/" not in str(act.get("url", "")).lower()
+                    ]
                     print(f"\n[Activity Cache] Loaded {len(activities)} activities directly from cache.")
                 else:
                     benchmark.start_timer("course_discovery")
